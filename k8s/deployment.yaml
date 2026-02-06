@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: demo-python-app
+  labels:
+    app: demo-python-app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: demo-python-app
+  template:
+    metadata:
+      labels:
+        app: demo-python-app
+    spec:
+      containers:
+        - name: demo-python-app
+          image: <DOCKER_USERNAME>/demo-python-app:PLACEHOLDER
+          ports:
+            - containerPort: 5000
